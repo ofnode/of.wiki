@@ -90,7 +90,7 @@ Then get the start offset of the second partition (The Linux one) and multiply i
 
 Many symbolic links in Linux system refered to absolute path with cause error when mounting the image in a folder, like we do. So we need to fix the links with : 
 
-    $ cd /tmp/rpi/root
+    $ cd /tmp/rpi/root/usr/lib/arm-linux-gnueabihf
     $ sudo ln -s ../../../lib/arm-linux-gnueabihf/libudev.so.1.5.0 libudev.so
     $ sudo ln -s ../../../lib/arm-linux-gnueabihf/libglib-2.0.so.0 libglib-2.0.so
     $ sudo ln -s ../../../lib/arm-linux-gnueabihf/libz.so.1 libz.so
