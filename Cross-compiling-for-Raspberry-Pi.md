@@ -35,7 +35,17 @@ Now you connect through SSH to the RPi with :
 
 And use this session to enter the following command line instructions.
 
-### 4. Install OpenFrameworks dependencies into Raspberry Pi
+### 4. Install `gcc-6` and openFrameworks dependencies into Raspberry Pi
+
+After some tries, `arm-linux-gnueabihf-gcc-4.9` (`4.9.3`) fails to build openFrameworks on Ubuntu 16.10. Moreover `gcc-4.9` is outdated and it becomes more and more difficult to build a working cross-compiler, we may jump into the future and use `gcc-6` instead. Unfortunately, it is not available into `jessie` repo, so we will grab the `scretch` one.
+Sum-up of a [step by step tutorial](https://solarianprogrammer.com/2016/06/24/raspberry-pi-raspbian-install-gcc-compile-cpp-14-and-cpp-17-programs/) :
+
+    pi@raspberrypi:~ $ sudo cp /etc/apt/sources.list /etc/apt/sources.list_bak
+    pi@raspberrypi:~ $ sudo sed -i -- 's/jessie/stretch/g' sources.list
+    pi@raspberrypi:~ $ sudo apt update
+    pi@raspberrypi:~ $ sudo apt install gcc-6 g++-6
+    pi@raspberrypi:~ $ sudo mv /etc/apt/sources.list_bak /etc/apt/sources.list # revert changes to sources.list
+    pi@raspberrypi:~ $ sudo apt update
 
 Now, update the dependencies required when cross-compiling by downloading and running   [`raspbian.sh`](https://raw.githubusercontent.com/ofnode/of/master/dev/install/linux/raspbian.sh).
     
