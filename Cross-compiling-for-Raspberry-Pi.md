@@ -101,7 +101,8 @@ Many symbolic links in Linux system refered to absolute path with cause error wh
 
 In Ubuntu 16.10 you can get `arm-linux-gnueabihf-gcc-4.9` and `arm-linux-gnueabihf-g++-4.9` with : 
 
-    $ sudo apt install gcc-4.9-arm-linux-gnueabihf  g++-4.9-arm-linux-gnueabihf
+    $ sudo apt install gcc-4.9-arm-linux-gnueabihf  g++-4.9-arm-linux-gnueabihf pkg-config-arm-linux-gnueabihf
+
 
 ## Download ofnode
 
