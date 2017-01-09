@@ -112,6 +112,12 @@ If you don't have it already :
 
 ## Configure and build
 
+We need to define some environnement variable, CMake can't do it because of an annoying bug.
+
+    export RPI_ROOT_PATH=/tmp/rpi/root
+    export PKG_CONFIG_SYSROOT_DIR=$RPI_ROOT_PATH
+    export PKG_CONFIG_LIBDIR=${RPI_ROOT_PATH}/usr/lib/pkgconfig:${RPI_ROOT_PATH}/usr/share/pkgconfig:${RPI_ROOT_PATH}/usr/lib/arm-linux-gnueabihf/pkgconfig/
+
     $ mkdir build-of-rpi-debug 
     $ cd build-of-rpi-debug 
     $ cmake ../of -DCMAKE_TOOLCHAIN_FILE=${PWD}/../of/dev/arm-linux-gnueabihf.cmake -DRPI_ROOT_PATH='/tmp/rpi/root' -DOF_PLATFORM=armv7 -G Ninja 
