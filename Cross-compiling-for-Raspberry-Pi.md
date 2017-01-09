@@ -119,4 +119,4 @@ Then you're ready to build :
 
     $ ninja
 
-Take a reste and a coffee :-)
+Take a rest and a coffee :-)
