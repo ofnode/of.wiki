@@ -94,6 +94,7 @@ Many symbolic links in Linux system refered to absolute path with cause error wh
     $ sudo ln -fs ../../../lib/arm-linux-gnueabihf/libudev.so.1.5.0 libudev.so
     $ sudo ln -fs ../../../lib/arm-linux-gnueabihf/libglib-2.0.so.0 libglib-2.0.so
     $ sudo ln -fs ../../../lib/arm-linux-gnueabihf/libz.so.1 libz.so
+    $ sudo ln -fs ../../../lib/arm-linux-gnueabihf/libdl.so.2 libdl.so
 
 # Prepare host
 
