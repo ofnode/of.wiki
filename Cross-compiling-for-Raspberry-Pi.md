@@ -37,8 +37,10 @@ And use this session to enter the following command line instructions.
 
 ### 4. Install `gcc-6` and openFrameworks dependencies into Raspberry Pi
 
-After some tries, `arm-linux-gnueabihf-gcc-4.9` (`4.9.3`) fails to build openFrameworks on Ubuntu 16.10. Moreover `gcc-4.9` is outdated and it becomes more and more difficult to build a working cross-compiler, we may jump into the future and use `gcc-6` instead. Unfortunately, it is not available into `jessie` repo, so we will grab the `scretch` one.
-Sum-up of a [step by step tutorial](https://solarianprogrammer.com/2016/06/24/raspberry-pi-raspbian-install-gcc-compile-cpp-14-and-cpp-17-programs/) :
+#### 4.1 Installing `gcc-6` (optional)
+
+`gcc-4.9` becomes outdated and it becomes more and more difficult to build a working cross-compiler, we may jump into the future and use `gcc-6` instead. Unfortunately, it is not available into `jessie` repo, so we will grab the `scretch` one.
+Here is a sum-up of a [step by step tutorial](https://solarianprogrammer.com/2016/06/24/raspberry-pi-raspbian-install-gcc-compile-cpp-14-and-cpp-17-programs/) :
 
     pi@raspberrypi:~ $ sudo cp /etc/apt/sources.list /etc/apt/sources.list_bak
     pi@raspberrypi:~ $ sudo sed -i -- 's/jessie/stretch/g' sources.list
@@ -46,6 +48,8 @@ Sum-up of a [step by step tutorial](https://solarianprogrammer.com/2016/06/24/ra
     pi@raspberrypi:~ $ sudo apt install gcc-6 g++-6
     pi@raspberrypi:~ $ sudo mv /etc/apt/sources.list_bak /etc/apt/sources.list # revert changes to sources.list
     pi@raspberrypi:~ $ sudo apt update
+
+#### 4.2 Install openFrameworks dependencies
 
 Now, update the dependencies required when cross-compiling by downloading and running   [`raspbian.sh`](https://raw.githubusercontent.com/ofnode/of/master/dev/install/linux/raspbian.sh).
     
@@ -100,10 +104,13 @@ Many symbolic links in Linux system refered to absolute path with cause error wh
 
 ## Get a cross-compiler
 
-In Ubuntu 16.10 you can get `arm-linux-gnueabihf-gcc` and `arm-linux-gnueabihf-g++` with : 
+In Ubuntu 16.10 you can get `arm-linux-gnueabihf-gcc-4.9` and `arm-linux-gnueabihf-g++-4.9` with : 
+
+    $ sudo apt install gcc-4.9-arm-linux-gnueabihf g++-4.9-arm-linux-gnueabihf pkg-config-arm-linux-gnueabihf
+
+If you need `gcc-6`, then just do :
 
     $ sudo apt install gcc-arm-linux-gnueabihf  g++-arm-linux-gnueabihf pkg-config-arm-linux-gnueabihf
-
 
 ## Download ofnode
 
@@ -119,12 +126,33 @@ We need to define some environnement variable, CMake can't do it because of an a
     $ export PKG_CONFIG_SYSROOT_DIR=$RPI_ROOT_PATH
     $ export PKG_CONFIG_LIBDIR=${RPI_ROOT_PATH}/usr/lib/pkgconfig:${RPI_ROOT_PATH}/usr/share/pkgconfig:${RPI_ROOT_PATH}/usr/lib/arm-linux-gnueabihf/pkgconfig/
 
+Then configure build system :
+
     $ mkdir build-of-rpi-debug 
     $ cd build-of-rpi-debug 
-    $ cmake ../of -DCMAKE_TOOLCHAIN_FILE=${PWD}/../of/dev/arm-linux-gnueabihf.cmake -DRPI_ROOT_PATH='/tmp/rpi/root' -DOF_PLATFORM=armv7 -G Ninja 
+    $ cmake ../of -DCMAKE_TOOLCHAIN_FILE=${PWD}/../of/dev/arm-linux-gnueabihf-4.9.cmake -DRPI_ROOT_PATH='/tmp/rpi/root' -DOF_PLATFORM=armv7 -DOF_STATIC=ON -DCMAKE_BUILD_TYPE=Debug -G Ninja
+
+I strongly recommand to build a static library, then you don't need to copy all the shared library to the RPi but just the resulting binary (and its data folder if needed). Replace `arm-linux-gnueabihf-4.9.cmake` with `arm-linux-gnueabihf.cmake` if you need `gcc-6`.
 
 Then you're ready to build : 
 
     $ ninja
 
 Take a rest and a coffee :-)
+
+You can now build an example :
+
+     $ cd ..
+     $ git clone https://github.com/ofnode/ofApp.git
+     $ mkdir build-ofApp-rpi-debug
+     $ cd build-ofApp-rpi-debug
+     $ cmake ../of -DCMAKE_TOOLCHAIN_FILE=${PWD}/../of/dev/arm-linux-gnueabihf-4.9.cmake -DRPI_ROOT_PATH='/tmp/rpi/root' -DOF_PLATFORM=armv7 -DOF_STATIC=ON -DCMAKE_BUILD_TYPE=Debug -G Ninja
+     $ ninja
+
+Then you just have to copy the new binary to the Raspberry Pi.
+
+    $ scp ../bin/ofApp-armv7-Debug pi@raspberrypi.local:~/
+
+And test it :
+
+    $ ssh pi@raspberrypi.local /home/pi/ofApp-armv7-Debug
