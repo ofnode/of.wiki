@@ -130,7 +130,7 @@ Then configure build system :
 
     $ mkdir build-of-rpi-debug 
     $ cd build-of-rpi-debug 
-    $ cmake ../of -DCMAKE_TOOLCHAIN_FILE=${PWD}/../of/dev/arm-linux-gnueabihf-4.9.cmake -DRPI_ROOT_PATH='/tmp/rpi/root' -DOF_PLATFORM=armv7 -DOF_STATIC=ON -DCMAKE_BUILD_TYPE=Debug -G Ninja
+    $ cmake ../of -DCMAKE_TOOLCHAIN_FILE=${PWD}/../of/dev/arm-linux-gnueabihf-4.9.cmake -DRPI_ROOT_PATH='/tmp/rpi/root'  -DOF_STATIC=ON -DCMAKE_BUILD_TYPE=Debug -G Ninja
 
 I strongly recommand to build a static library, then you don't need to copy all the shared library to the RPi but just the resulting binary (and its data folder if needed). Replace `arm-linux-gnueabihf-4.9.cmake` with `arm-linux-gnueabihf.cmake` if you need `gcc-6`.
 
@@ -146,7 +146,7 @@ You can now build an example :
      $ git clone https://github.com/ofnode/ofApp.git
      $ mkdir build-ofApp-rpi-debug
      $ cd build-ofApp-rpi-debug
-     $ cmake ../of -DCMAKE_TOOLCHAIN_FILE=${PWD}/../of/dev/arm-linux-gnueabihf-4.9.cmake -DRPI_ROOT_PATH='/tmp/rpi/root' -DOF_PLATFORM=armv7 -DOF_STATIC=ON -DCMAKE_BUILD_TYPE=Debug -G Ninja
+     $ cmake ../of -DCMAKE_TOOLCHAIN_FILE=${PWD}/../of/dev/arm-linux-gnueabihf-4.9.cmake -DRPI_ROOT_PATH='/tmp/rpi/root'  -DOF_STATIC=ON -DCMAKE_BUILD_TYPE=Debug -G Ninja
      $ ninja
 
 Then you just have to copy the new binary to the Raspberry Pi.
