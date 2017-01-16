@@ -156,3 +156,42 @@ Then you just have to copy the new binary to the Raspberry Pi.
 And test it :
 
     $ ssh pi@raspberrypi.local /home/pi/ofApp-armv7-Debug
+
+## Using QtCreator to build and run
+
+You can use QtCreator to edit your code and build your app and even start it.
+
+### Configuration 
+
+There are at least 2 ways to configure it : you can setup a kit for Raspberry Pi or configure by command line and then tell QtCreator to use that configuration. I choose the second one.
+
+After configuring the build with the command above, open the `CMakeLists.txt` in QtCreator. Then go to the project settings page and display build configuration. In the `build folder` field, put the path to the folder where you configured the buidl. And at the bottom of the page in `Build environment`, display details and clic on `batch edit` then enter : 
+
+    PKG_CONFIG_LIBDIR=${RPI_ROOT_PATH}/usr/lib/pkgconfig:${RPI_ROOT_PATH}/usr/share/pkgconfig:${RPI_ROOT_PATH}/usr/lib/arm-linux-gnueabihf/pkgconfig/
+    PKG_CONFIG_SYSROOT_DIR=${RPI_ROOT_PATH}
+    RPI_ROOT_PATH=/tmp/rpi/root
+
+This will ensure that the environment variable are correctly set when you run CMake.
+
+### Run
+
+It appears that network copy is quite slow for me and to avoid it, I add the `bin` folder of my app to my NFS export, by adding the following line to `/etc/exports` : 
+
+    /<custom path>/ofApp 192.168.0.0/24(rw,sync,no_root_squash,no_subtree_check)
+
+Restart `nfs-kernel-server`
+
+    $ sudo service nfs-kernel-server reload
+
+Then I mount it on the Raspberry Pi with : 
+
+    pi@raspberrypi:~ $ mkdir -p ~/ofApp
+    pi@raspberrypi:~ $ sudo mount <host ip>:/<custom path>/ofApp/bin ~/ofApp
+
+and run :
+
+    pi@raspberrypi:~ $ ~/ofApp/bin/ofApp-Debug
+
+You can start it directly from `QtCreator` by adding a custom executable with command `ssh` and arguments `p@raspberrypi.local /home/pi/ofApp/bin/ofApp`.
+
+Of course, adapt paths to your configuration and it's much easier to setup a passwordless SSH authentication.
