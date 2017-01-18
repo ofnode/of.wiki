@@ -146,7 +146,7 @@ You can now build an example :
      $ git clone https://github.com/ofnode/ofApp.git
      $ mkdir build-ofApp-rpi-debug
      $ cd build-ofApp-rpi-debug
-     $ cmake ../of -DCMAKE_TOOLCHAIN_FILE=${PWD}/../of/dev/arm-linux-gnueabihf-4.9.cmake -DRPI_ROOT_PATH='/tmp/rpi/root'  -DOF_STATIC=ON -DCMAKE_BUILD_TYPE=Debug -G Ninja
+     $ cmake ../ofApp -DCMAKE_TOOLCHAIN_FILE=${PWD}/../of/dev/arm-linux-gnueabihf-4.9.cmake -DRPI_ROOT_PATH='/tmp/rpi/root'  -DOF_STATIC=ON -DCMAKE_BUILD_TYPE=Debug -G Ninja
      $ ninja
 
 Then you just have to copy the new binary to the Raspberry Pi.
