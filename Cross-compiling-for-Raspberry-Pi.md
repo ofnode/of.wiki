@@ -43,7 +43,7 @@ And use this session to enter the following command line instructions.
 Here is a sum-up of a [step by step tutorial](https://solarianprogrammer.com/2016/06/24/raspberry-pi-raspbian-install-gcc-compile-cpp-14-and-cpp-17-programs/) :
 
     pi@raspberrypi:~ $ sudo cp /etc/apt/sources.list /etc/apt/sources.list_bak
-    pi@raspberrypi:~ $ sudo sed -i -- 's/jessie/stretch/g' sources.list
+    pi@raspberrypi:~ $ sudo sed -i -- 's/jessie/stretch/g' /etc/apt/sources.list
     pi@raspberrypi:~ $ sudo apt update
     pi@raspberrypi:~ $ sudo apt install gcc-6 g++-6
     pi@raspberrypi:~ $ sudo mv /etc/apt/sources.list_bak /etc/apt/sources.list # revert changes to sources.list
